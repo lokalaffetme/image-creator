@@ -1,0 +1,27 @@
+services:
+  app:
+    image: ${IMAGE_TAG}
+    container_name: ${CONTAINER_NAME}
+    build:
+      context: .
+      dockerfile: Dockerfile    
+    ports:
+      - ${DOCKER_APP_PORT}
+    env_file:
+      - .env
+    restart: unless-stopped
+    networks:
+      - img_creator
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus-iig-service
+    ports:
+      - ${DOCKER_PROMETHEUS_PORT}
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+
+
+networks:
+  img_creator:
+    driver: bridge
